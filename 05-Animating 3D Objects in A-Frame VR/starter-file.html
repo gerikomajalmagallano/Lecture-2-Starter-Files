@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Animating 3D Objects in A-Frame VR</title>
+</head>
+<body>
+    <a-scene>
+        <!-- Asset Management System -->
+        <a-assets>
+            <img id="floor" src="assets/floor-1024.jpg">
+        </a-assets>
+        
+        <!-- Ground -->
+         <a-plane src="#floor" shader="flat" rotation="-90 0 0" scale="5 5 1"></a-plane>
+
+        <!-- Camera -->
+         <a-camera position="0 1.6 8" look-controls wasd-controls></a-camera>
+
+        <!-- Animated 3D objects -->
+        <a-box position="-1 1 0" color="#FFEB3B" depth="0.5" height="0.5" width="0.5"
+               animation="property: rotation; to: 0 360 0; dur: 5000; easing: linear; loop: true">
+        </a-box>
+        <a-box position="1 1 0" color="#FF5722" depth="0.5" height="0.5" width="0.5"
+               animation="property: position; to: 1 2 0; dir: alternate; dur: 1200; easing: easeInOutSine; loop: true">
+        </a-box>
+    </a-scene>
+</body>
+</html>

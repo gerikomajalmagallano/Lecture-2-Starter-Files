@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Precision Lighting in A-Frame</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        a-scene {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <a-scene shadow="type: pcfsoft">
+        <!-- Asset Management System -->
+        <!-- Download and move your 3D models to the ASSETs folder -->
+        <a-assets>
+            <img id="floor" src="assets/floor-1024.jpg">
+			<!-- https://sketchfab.com/models/e512a5adb1904a71a1bd53c4a21b48d4 -->
+            <a-asset-item id="tl" src="assets/traffic-light/traffic-light.gltf"></a-asset-item>
+			<!-- https://sketchfab.com/models/fdc8b5ba548243448f9b918ea7892786 -->
+            <a-asset-item id="ssl" src="assets/suburban-street-lamp/suburban-street-lamp.gltf"></a-asset-item>
+            <!-- To troubleshoot issues related to renaming 3D objects check Lecture 14 -->
+        </a-assets>
+
+        <!-- Soft cool fill keeps the models visible without flattening the night scene. -->
+        <a-entity id="ambient-fill" light="type: ambient; color: #8293B4; intensity: 0.35"></a-entity>
+
+        <a-entity id="moonlight" light="type: directional; color: #C6D6FF; intensity: 0.45; castShadow: true"
+                  position="-3 6 4"></a-entity>
+
+        <a-entity id="traffic-red-light"
+                  light="type: point; color: #FF2020; intensity: 1.4; distance: 2; decay: 2"
+                  position="2.37 1.7 0.16"></a-entity>
+
+        <a-entity id="light-bulb"
+                  light="type: point; color: #FFCC00; intensity: 4; distance: 2; decay: 2"
+                  position="0.963 2.002 0.002"></a-entity>
+
+        <a-entity id="Light-Cone"
+                  light="type: spot; color: #FFCC00; intensity: 2; distance: 0; angle: 45; decay: 2; penumbra: 0.3; castShadow: false"
+                  position="0.971 1.684 0.022"
+                  rotation="-90 0 0"></a-entity>
+
+        <!-- Sky -->
+        <a-sky color="#212121"></a-sky>
+
+        <!-- Ground -->
+        <a-plane id="ground" src="#floor" rotation="-90 0 0" scale="5 5 1" repeat="2 2"
+                 shadow="receive: true">
+        </a-plane>
+
+        <!-- Camera -->
+        <a-camera position="0 1.55 4"></a-camera>
+
+        <!-- Your 3D Model 01 | Traffic Light -->
+        <a-entity id="traffic-light" gltf-model="#tl" position="2 0.1 0" scale="0.7 0.7 0.7"
+                  shadow="cast: true; receive: true">
+        </a-entity>
+        <a-sphere id="traffic-red-lens" position="2.37 1.7 0.105" radius="0.035"
+                  material="shader: flat; color: #FF2020"></a-sphere>
+
+        <!-- Your 3D Model 02 | Suburban Street Lamp -->
+        <a-entity id="street-lamp" gltf-model="#ssl" position="0 0 0" rotation="0 0 0"
+                  shadow="cast: true; receive: true">
+        </a-entity>
+
+    </a-scene>
+    <script>
+        const streetLamp = document.querySelector('#street-lamp');
+        streetLamp.addEventListener('model-loaded', () => {
+            const model = streetLamp.getObject3D('mesh');
+            model.traverse((object) => {
+                if (object.isMesh && object.material.name === 'head_light_bulb_01') {
+                    object.material = object.material.clone();
+                    object.material.emissive.set('#FFCC00');
+                    object.material.emissiveIntensity = 1.5;
+                    object.material.needsUpdate = true;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
